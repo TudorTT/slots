@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacanea</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <link rel="icon" type="image/png" href="images/icon.jpg">
+</head>
+
+<body>
+    <audio id="winSound">
+        <source src="audio/Sound Effects - Jackpot (320).mp3">
+
+    </audio>
+    <audio id="playSound" src="audio/Casino Slot Machine Win Sound Effect (320).mp3"></audio>
+    <div class="container bg-secondary">
+        <div class="row info">
+            <p>Play Responsibly!</p>
+        </div>
+    </div>
+    <div class="container slots">
+        <div class="row machine d-flex justify-content-center">
+            <div class="col-md-10  d-flex justify-content-center">
+                <table id="slot">
+                    <tr id="linia 1">
+                        <td><img id="1" src="images/1(seven).jpg" alt="Seven"></td>
+                        <td><img id="2" src="images/2(banana).jpg" alt="Banana"></td>
+                        <td><img id="3" src="images/3(watermelon).jpg" alt="Watermelon"></td>
+                        <td><img id="4" src="images/4(bell).jpg" alt="Bell"></td>
+                        <td><img id="5" src="images/6(lemon).jpg" alt="Lemon"></td>
+                    </tr>
+                    <tr id="linia 2">
+                        <td><img id="6" src="images/5(bar).jpg" alt="Bar"></td>
+                        <td><img id="7" src="images/5(bar).jpg" alt="Bar"></td>
+                        <td><img id="8" src="images/5(bar).jpg" alt="Bar"></td>
+                        <td><img id="9" src="images/5(bar).jpg" alt="Bar"></td>
+                        <td><img id="10" src="images/5(bar).jpg" alt="Bar"></td>
+                    
+                    </tr>
+                    <tr id="linia 3">
+                        <td><img id="12" src="images/7(orange).jpg" alt="Orange"></td>
+                        <td><img id="13" src="images/8(plum).jpg" alt="Plum"></td>
+                        <td><img id="14" src="images/9(cirese).jpg" alt="Cirese"></td>
+                        <td><img id="15" src="images/1(seven).jpg" alt="Seven"></td>
+                        <td><img id="16" src="images/2(banana).jpg" alt="Banana"></td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="container stats ">
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-2 bet ">
+                <ul>Money
+                    <li id="money">1000</li>
+                </ul>
+            </div>
+            <div class="col-md-2 bet ">
+                <ul>Bet
+                    <li><input type="text" value="" id="bet" autocomplete="off"></li>
+                </ul>
+            </div>
+            <div class="col-md-2 btn  ">
+                <input class="btnSPIN btn btn-primary" type="button" value="SPIN" onclick="startAnimation()" id="spin" >
+            </div>
+        </div>
+    </div>
+    <div class="container bg-secondary">
+        <div class="row play d-flex justify-content-center">
+            <p>INPUT A BET THEN PRESS SPIN</p>
+        </div>
+    </div>
+
+
+    <script>
+       const slotImages = [
+            "images/1(seven).jpg",
+            "images/2(banana).jpg",
+            "images/3(watermelon).jpg",
+            "images/4(bell).jpg",
+            "images/5(bar).jpg",
+            "images/6(lemon).jpg",
+            "images/7(orange).jpg",
+            "images/8(plum).jpg",
+            "images/9(cirese).jpg"
+        ];
+
+        let interval;
+        let message = document.getElementsByClassName("play")[0];
+        const table = document.getElementById('slot');
+        const button=document.getElementById("spin");
+         document.addEventListener('keydown', (event) => {
+                if (event.code === 'Space') {
+                    event.preventDefault();
+                    button.click();
+                }
+        });
+      
+
+        function startAnimation() {
+             const btn = document.getElementsByClassName("btnSPIN")[0];
+            btn.disabled = true;
+            var moneyElement = document.getElementById("money");
+            var bet = parseInt(document.getElementById("bet").value);
+            var money = parseInt(moneyElement.textContent);
+
+            if (money > 0 && bet<money) {
+                if (isNaN(bet) || bet <1){ message.textContent="Next time put a number in the bet section!";btn.disabled=false;}
+                else {
+                money -= bet;
+                moneyElement.textContent = money;
+                
+               
+                var playAudio=document.getElementById("playSound");
+                playAudio.play();
+
+                clearInterval(interval);
+                interval = setInterval(spin, 100);
+                setTimeout(stopAnimation, 3000);
+
+                setTimeout(function () {
+                    
+                    if (CheckForWin()>0 && !isNaN(bet)) {
+                        console.log(CheckForWin());
+                        money = bet * CheckForWin();
+                        moneyElement.textContent = money + parseInt(moneyElement.textContent);
+                      
+                        var winAudio = document.getElementById("winSound");
+                        winAudio.play();
+                        message.textContent = "We have a winner!";
+                        btn.disabled = false;
+                    } else {
+                        message.textContent = "No win this time."; 
+                        btn.disabled = false;
+                    }
+                }, 3100);
+            } }else {
+                
+                message.textContent = "You don't have enough money.";
+                btn.disabled = false;
+            }
+        }
+        function spin() {
+                const newImages = generateRandomImages();
+
+                for (let i = 0; i < 3; i++) {
+                    for(let j=0;j<5;j++)
+                    table.rows[i].cells[j].innerHTML = `<img src="${newImages[i][j]}" alt="slot image">`;
+                }
+            }
+        function stopAnimation() {
+                clearInterval(interval);
+            }    
+
+        function generateRandomImages() {
+                let randomImages = [];
+                for (let i = 0; i < 3; i++) {
+                    randomImages[i]=[];
+                    for(let j=0;j<5;j++){
+                    randomImages[i][j]=slotImages[Math.floor(Math.random() * slotImages.length)];
+                    }        
+                }
+                return randomImages;
+            
+        }
+
+      function CheckForWin(baseReward = 2, rowMultiplier = 1, colMultiplier = 2) {
+            const rows = table.rows;
+            const minLength = 3;  
+
+            let totalReward = 0;
+            let hasRowWin = false;
+            let hasColWin = false;
+
+            
+            for (let i = 0; i < rows.length; i++) {
+                let currentCell = rows[i].cells[0].firstChild.src;
+                let streakCount = 1;
+
+                for (let j = 1; j < rows[i].cells.length; j++) {
+                    const nextCell = rows[i].cells[j].firstChild.src;
+                    if (currentCell === nextCell) {
+                        streakCount++;
+                        if (streakCount >= minLength) {
+                            hasRowWin = true;
+                            totalReward += baseReward * rowMultiplier;
+                        }
+                    } else {
+                        streakCount = 1; 
+                    }
+                    currentCell = nextCell;
+                }
+            }
+            for (let i = 0; i < rows[0].cells.length; i++) {
+                let currentCell = rows[0].cells[i].firstChild.src;
+                let streakCount = 1;
+
+                for (let j = 1; j < rows.length; j++) {
+                    const nextCell = rows[j].cells[i].firstChild.src;
+                    if (currentCell === nextCell) {
+                        streakCount++;
+                        if (streakCount >= minLength) {
+                            hasColWin = true;
+                            totalReward += baseReward * colMultiplier;
+                        }
+                    } else {
+                        streakCount = 1;
+                    }
+                    currentCell = nextCell;
+                }
+            }
+
+            if (hasRowWin && hasColWin) {
+                console.log("Congratulations! You have both a row and column win. Total reward:", totalReward);
+            } else if (hasRowWin) {
+                console.log("You won with a row match. Reward:", totalReward);
+            } else if (hasColWin) {
+                console.log("You won with a column match. Reward:", totalReward);
+            } else {
+                console.log("No win this time.");
+            }
+
+            return totalReward;
+        }
+      
+    </script>
+</body>
+
+</html>

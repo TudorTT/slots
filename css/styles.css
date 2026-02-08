@@ -1,0 +1,82 @@
+.info {
+    text-decoration: solid;
+    text-align: center;
+    font-weight: bolder;
+    font-size: xx-large;
+    padding-top: 10px;
+    height: 70px;
+
+}
+.slots {
+    background-color: red;
+    
+}
+.container {
+    /* background-color: gainsboro; */
+    border-bottom: 5px solid gray;
+    border-top: 5px solid grey;
+    border-left: 10px solid black;
+  border-right: 10px solid black;
+}
+
+body{
+    margin-top: 25px;
+ background-color: gold;
+}
+
+img {
+    width: 150px;
+    height: 120px;
+}
+
+.btnSPIN {
+    background-color: red;
+    width: 70px;
+    height: 70px;
+    border-style: none;
+    border-radius: 50%;
+}
+
+
+
+.stats {
+    background-color: black;
+    height: 100px;
+
+}
+.play {
+    text-decoration: solid;
+    text-align: center;
+    font-weight: bolder;
+    font-size: xx-large;
+    padding-top: 10px;
+    height: 70px;
+}
+
+.bet {
+    padding-top: 15px;
+    text-align: center;
+    color: red;
+}
+
+.col-md-2 ul {
+    list-style: none;
+}
+
+.bet input {
+    text-align: center;
+    width: 50px;
+    color: red;
+    border: 10%;
+    border: 2px solid red;
+    background-color: black;
+}
+
+
+table{
+    background-color: grey;
+    border: 10px solid black;
+}
+td{
+    border-right: 10px solid black;
+}
